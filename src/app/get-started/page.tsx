@@ -52,34 +52,61 @@ export default function GetStartedPage() {
 
   return (
     <div className="min-h-screen bg-urugo-cloud dark:bg-urugo-dark-bg flex">
-      {/* Left branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-urugo-teal-700 dark:bg-urugo-teal-900 flex-col justify-between p-12">
-        <Link href="/" className="flex items-center gap-2">
-          <Image src="/logo.png" alt="UrugoShare" width={28} height={28} className="invert" />
-          <span className="text-xl font-bold text-white">UrugoShare</span>
-        </Link>
-        <div>
-          <h2 className="text-4xl font-bold text-white mb-4 leading-tight">
-            Join thousands of<br /> students finding<br /> trusted homes.
-          </h2>
-          <p className="text-white/60 mb-8">Free to join · Verified community · No broker fees</p>
-          <div className="grid grid-cols-2 gap-4">
-            {[["100,000+","Eligible students"],["50%+","Avg. rent savings"],["100%","Verified landlords"],["3 days","Avg. time to match"]].map(([v,l]) => (
-              <div key={l} className="bg-white/10 rounded-xl p-4">
-                <p className="text-2xl font-bold text-white">{v}</p>
-                <p className="text-xs text-white/60 mt-0.5">{l}</p>
-              </div>
-            ))}
+      {/* Left panel — building photo */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <Image
+          src="/login-building.jpg"
+          alt="UrugoShare verified housing in Rwanda"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-urugo-teal-900/75" />
+
+        <div className="relative z-10 flex flex-col justify-between p-12 w-full">
+          <Link href="/" className="flex items-center gap-2">
+            <Image
+              src="/logo.png"
+              alt="UrugoShare"
+              width={28}
+              height={28}
+              className="invert"
+              style={{ width: "auto", height: "auto" }}
+            />
+            <span className="text-xl font-bold text-white">UrugoShare</span>
+          </Link>
+
+          <div>
+            <h2 className="text-4xl font-bold text-white mb-4 leading-tight">
+              Join thousands of<br /> students finding<br /> trusted homes.
+            </h2>
+            <p className="text-white/60 mb-8">Free to join · Verified community · No broker fees</p>
+            <div className="grid grid-cols-2 gap-4">
+              {[["100,000+","Eligible students"],["50%+","Avg. rent savings"],["100%","Verified landlords"],["3 days","Avg. time to match"]].map(([v,l]) => (
+                <div key={l} className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                  <p className="text-2xl font-bold text-white">{v}</p>
+                  <p className="text-xs text-white/60 mt-0.5">{l}</p>
+                </div>
+              ))}
+            </div>
           </div>
+
+          <p className="text-white/30 text-xs">© {new Date().getFullYear()} UrugoShare.</p>
         </div>
-        <p className="text-white/30 text-xs">© {new Date().getFullYear()} UrugoShare.</p>
       </div>
 
       {/* Right form */}
       <div className="flex-1 flex items-center justify-center p-6">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <Link href="/" className="flex items-center gap-2 mb-8 lg:hidden">
-            <Image src="/logo.png" alt="UrugoShare" width={24} height={24} className="dark:invert" />
+            <Image
+              src="/logo.png"
+              alt="UrugoShare"
+              width={24}
+              height={24}
+              className="dark:invert"
+              style={{ width: "auto", height: "auto" }}
+            />
             <span className="font-bold text-urugo-ink dark:text-white">UrugoShare</span>
           </Link>
 
@@ -89,9 +116,8 @@ export default function GetStartedPage() {
             <Link href="/sign-in" className="text-urugo-amber-600 hover:underline font-medium">Sign in</Link>
           </p>
 
-          {/* Role selector */}
           <div className="flex rounded-xl border border-urugo-teal-200 dark:border-urugo-dark-border overflow-hidden mb-7">
-            {([["student","Student","GraduationCap"],["landlord","Landlord","Building2"]] as const).map(([r, label]) => (
+            {([["student","Student"],["landlord","Landlord"]] as const).map(([r, label]) => (
               <button key={r} type="button" onClick={() => setRole(r)}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold transition-colors ${
                   role === r
@@ -104,7 +130,6 @@ export default function GetStartedPage() {
             ))}
           </div>
 
-          {/* Step 0 */}
           {step === 0 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
               <Input label="Full Name" placeholder="Your full name" icon={<User size={16} />}
@@ -127,7 +152,6 @@ export default function GetStartedPage() {
             </motion.div>
           )}
 
-          {/* Step 1 – verification */}
           {step === 1 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
               <h3 className="font-bold text-urugo-ink dark:text-white">
@@ -151,7 +175,7 @@ export default function GetStartedPage() {
                   <Input label="Student ID Number" placeholder="e.g. 220012345"
                     value={form.studentId} onChange={(e) => update("studentId", e.target.value)} />
                   <div className="border-2 border-dashed border-urugo-teal-200 dark:border-urugo-dark-border rounded-xl p-5 text-center cursor-pointer hover:border-urugo-teal-400 transition-colors">
-                    <BadgeCheck size={22} className="mx-auto mb-2 text-urugo-ink/30 dark:text-white/20" />
+                    <BadgeCheck size={22} className="mx-auto mb-2 text-urugo-ink/30 dark:text-white/20"/>
                     <p className="text-sm font-medium text-urugo-ink dark:text-white">Upload Student ID</p>
                     <p className="text-xs text-urugo-ink/40 dark:text-white/30 mt-0.5">Optional — speeds up verification</p>
                   </div>
