@@ -92,7 +92,7 @@ export default function AboutPage() {
           <div className="bg-white dark:bg-urugo-dark-surface rounded-2xl border border-urugo-teal-100 dark:border-urugo-dark-border p-8 max-w-3xl mx-auto space-y-4">
             {[
               "UrugoShare was born from a simple observation: too many Rwandan students struggle to find safe, affordable housing, while many landlords struggle to find reliable tenants. The process was fragmented, untrustworthy, and often expensive.",
-              "Founded in 2024, UrugoShare set out to change this by creating a platform that verifies both students and landlords, provides transparent pricing, and uses smart matching to connect compatible roommates.",
+              "Founded in 2026, UrugoShare is set out to change this by creating a platform that verifies both students and landlords, provides transparent pricing, and uses smart matching to connect compatible roommates.",
               "Today, we're proud to serve thousands of students across Rwanda, helping them find not just a room, but a home where they can focus on their studies and build lifelong connections.",
             ].map((para, i) => (
               <p key={i} className="text-urugo-ink/70 dark:text-white/70 leading-relaxed">{para}</p>
