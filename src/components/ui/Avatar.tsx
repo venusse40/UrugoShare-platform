@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
 interface AvatarProps {
@@ -23,7 +26,9 @@ export default function Avatar({
   className = "",
   fallback,
 }: AvatarProps) {
+  const [imgError, setImgError] = useState(false);
   const { px, cls } = sizeMap[size];
+
   const initials = fallback
     ? fallback
     : alt
@@ -33,17 +38,20 @@ export default function Avatar({
         .join("")
         .toUpperCase();
 
+  const showImage = src && !imgError;
+
   return (
     <div
       className={`relative rounded-full overflow-hidden bg-urugo-teal-100 dark:bg-urugo-teal-900/40 flex items-center justify-center flex-shrink-0 ${cls} ${className}`}
     >
-      {src ? (
+      {showImage ? (
         <Image
           src={src}
           alt={alt}
           width={px}
           height={px}
           className="object-cover w-full h-full"
+          onError={() => setImgError(true)}
         />
       ) : (
         <span className="font-semibold text-urugo-teal-700 dark:text-urugo-teal-300">

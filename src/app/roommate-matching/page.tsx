@@ -36,6 +36,7 @@ function CompatibilityRing({ value }: { value: number }) {
 export default function RoommateMatchingPage() {
   const [showForm, setShowForm] = useState(false);
   const [filter, setFilter] = useState<"all" | "female" | "male">("all");
+  const [connectedIds, setConnectedIds] = useState<Set<string>>(new Set());
 
   const filtered = roommates.filter(
     (r) => filter === "all" || r.gender === filter
@@ -129,9 +130,11 @@ export default function RoommateMatchingPage() {
                 <div className="bg-white dark:bg-urugo-dark-surface rounded-2xl border border-urugo-teal-100 dark:border-urugo-dark-border p-6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-4">
-                    <Avatar src={rm.avatar} alt={rm.name} size="lg" />
-                    <CompatibilityRing value={rm.compatibility} />
-                  </div>
+  <div className="w-14 h-14 rounded-full overflow-hidden shrink-0 bg-urugo-teal-100 dark:bg-urugo-teal-900/30">
+    <Avatar src={rm.avatar} alt={rm.name} size="lg" />
+  </div>
+  <CompatibilityRing value={rm.compatibility} />
+</div>
 
                   {/* Name & details */}
                   <div className="mb-3">
@@ -168,9 +171,22 @@ export default function RoommateMatchingPage() {
                     Budget: <span className="text-urugo-teal-700 dark:text-white">{rm.budget.toLocaleString()} RWF/mo</span>
                   </p>
 
-                  <button className="w-full flex items-center justify-center gap-2 bg-urugo-teal-700 hover:bg-urugo-teal-600 text-white text-xs font-semibold py-2.5 rounded-full transition-colors">
-                    <MessageCircle size={13} /> Connect
-                  </button>
+                  <button
+  onClick={() =>
+    setConnectedIds((prev) => {
+      const next = new Set(prev);
+      next.has(rm.id) ? next.delete(rm.id) : next.add(rm.id);
+      return next;
+    })
+  }
+  className={`w-full flex items-center justify-center gap-2 text-xs font-semibold py-2.5 rounded-full transition-colors ${
+    connectedIds.has(rm.id)
+      ? "bg-urugo-teal-100 dark:bg-urugo-teal-900/30 text-urugo-teal-700 dark:text-urugo-teal-300"
+      : "bg-urugo-teal-700 hover:bg-urugo-teal-600 text-white"
+  }`}
+>
+  <MessageCircle size={13} /> {connectedIds.has(rm.id) ? "Request Sent" : "Connect"}
+</button>
                 </div>
               </motion.div>
             );

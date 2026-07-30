@@ -18,8 +18,8 @@ export default function ContactPage() {
   };
 
   const contactInfo = [
-    { icon: Mail, color: "text-urugo-teal-700", bg: "bg-urugo-teal-100 dark:bg-urugo-teal-900/30", label: "Email", value: "support@urugoshare.rw", sub: "We'll respond within 24 hours" },
-    { icon: Phone, color: "text-urugo-amber-600", bg: "bg-urugo-amber-100 dark:bg-urugo-amber-900/20", label: "Phone", value: "+250 788 000 000", sub: "Mon–Fri, 9am–5pm" },
+    { icon: Mail, color: "text-urugo-teal-700", bg: "bg-urugo-teal-100 dark:bg-urugo-teal-900/30", label: "Email", value: "uwonkundanellyblande@gmail.com", sub: "We'll respond within 24 hours" },
+    { icon: Phone, color: "text-urugo-amber-600", bg: "bg-urugo-amber-100 dark:bg-urugo-amber-900/20", label: "Phone", value: "+250 798 684 424", sub: "Mon–Fri, 9am–5pm" },
     { icon: MapPin, color: "text-green-600", bg: "bg-green-100 dark:bg-green-900/20", label: "Office", value: "Kigali, Rwanda", sub: "KG 123 Ave, Kacyiru" },
     { icon: Clock, color: "text-blue-600", bg: "bg-blue-100 dark:bg-blue-900/20", label: "Support Hours", value: "Monday – Friday", sub: "9:00 AM – 5:00 PM (CAT)" },
   ];
@@ -101,14 +101,19 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Map placeholder */}
+        {/* Map */}
         <div className="mt-8 bg-white dark:bg-urugo-dark-surface rounded-2xl border border-urugo-teal-100 dark:border-urugo-dark-border overflow-hidden">
-          <div className="aspect-video bg-urugo-teal-50 dark:bg-urugo-teal-900/20 flex items-center justify-center">
-            <div className="text-center">
-              <MapPin size={44} className="mx-auto mb-3 text-urugo-teal-700/40" />
-              <p className="text-urugo-ink/50 dark:text-white/40 font-medium">Kigali, Rwanda</p>
-              <p className="text-xs text-urugo-ink/30 dark:text-white/30 mt-1">Map integration coming soon</p>
-            </div>
+          <div className="aspect-video">
+            <iframe
+              src="https://www.google.com/maps?q=Kigali,Rwanda&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="UrugoShare office location — Kigali, Rwanda"
+            />
           </div>
         </div>
       </div>
